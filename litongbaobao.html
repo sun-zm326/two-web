@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>致可爱的李彤</title>
+    <style>
+        /* 全局样式重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* 唯美渐变背景 */
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            background-image: linear-gradient(120deg, #a1c4fd 0%, #c2e9fb 100%);
+            background-image: linear-gradient(to top, #fbc2eb 0%, #a6c1ee 100%);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* 飘落爱心的容器 */
+        .hearts-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .heart {
+            position: absolute;
+            bottom: -20px;
+            color: rgba(255, 255, 255, 0.8);
+            animation: floatUp 6s linear infinite;
+            font-size: 20px;
+        }
+
+        /* 主要卡片容器 - 毛玻璃效果 */
+        .card {
+            position: relative;
+            z-index: 10;
+            width: 90%;
+            max-width: 600px;
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            transform: translateY(20px);
+            opacity: 0;
+            animation: slideIn 1.5s ease-out forwards;
+        }
+
+        /* 标题样式 */
+        h1 {
+            color: #d63384;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+        }
+
+        /* 文字内容区域 */
+        .content {
+            line-height: 1.8;
+            color: #444;
+            font-size: 1.05rem;
+            text-align: justify;
+        }
+
+        .content p {
+            margin-bottom: 15px;
+            text-indent: 2em; /* 首行缩进 */
+        }
+
+        /* 特殊强调文字 */
+        .highlight {
+            color: #e84393;
+            font-weight: bold;
+            background: linear-gradient(to right, #ffe5e5 0%, #fff 100%);
+            padding: 0 4px;
+            border-radius: 4px;
+        }
+
+        /* 底部签名 */
+        .footer {
+            margin-top: 30px;
+            text-align: right;
+            color: #555;
+            font-style: italic;
+        }
+
+        .date {
+            font-size: 0.8rem;
+            color: #888;
+            margin-top: 5px;
+            text-align: right;
+        }
+
+        /* 按钮样式 */
+        .btn-box {
+            text-align: center;
+            margin-top: 30px;
+        }
+        
+        button {
+            background-image: linear-gradient(to right, #ffecd2 0%, #fcb69f 100%);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            color: #fff;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(252, 182, 159, 0.5);
+            transition: transform 0.3s;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+            color: #d64161;
+            font-weight: bold;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+        }
+
+        /* 动画定义 */
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        /* 光标闪烁动画 */
+        .cursor {
+            display: inline-block;
+            width: 2px;
+            background-color: #333;
+            animation: blink 1s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* 手机适配 */
+        @media (max-width: 480px) {
+            .card {
+                padding: 25px;
+                width: 95%;
+            }
+            h1 {
+                font-size: 1.6rem;
+            }
+            .content {
+                font-size: 0.95rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 背景飘落爱心容器 -->
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <!-- 主卡片 -->
+    <div class="card">
+        <h1>To: 亲爱的李彤 ✨</h1>
+        <div class="subtitle">愿世间美好与你环环相扣</div>
+        
+        <!-- 这里是文字显示的区域 -->
+        <div class="content" id="typewriter"></div>
+
+        <div class="footer">
+            <div>爱你的男朋友</div>
+            <div class="date" id="currentDate"></div>
+        </div>
+
+        <div class="btn-box">
+            <button onclick="alert('李彤，超级超级爱你哦！❤️')">点这里接收好运 ✨</button>
+        </div>
+    </div>
+
+    <script>
+        // 1. 动态生成飘落的爱心
+        function createHearts() {
+            const container = document.getElementById('heartsContainer');
+            const heartSymbols = ['❤', '✨', '🌸', '💖']; // 飘落的元素
+            
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                
+                // 随机位置、大小、动画时长、图标
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = Math.random() * 3 + 4 + 's'; 
+                heart.style.fontSize = Math.random() * 15 + 10 + 'px';
+                heart.innerText = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                
+                container.appendChild(heart);
+
+                // 动画结束后移除元素，防止页面卡顿
+                setTimeout(() => {
+                    heart.remove();
+                }, 8000);
+            }, 300);
+        }
+
+        // 2. 打字机效果的文案
+        const text = `
+        <p>亲爱的李彤：</p>
+        <p>这虽然只是一个简单的网页，但每一个字、每一行代码都藏着我对你的心意。世界那么大，能遇见你，是我这辈子最大的幸运。</p>
+        <p>我知道生活有时候会忙碌，有时候会有小烦恼，但我希望你知道，无论发生什么，我永远是你最坚实的后盾。</p>
+        <p>所以，我要祝你<span class="highlight">天天开心</span>。不只是今天，而是未来的每一个清晨和黄昏。希望你的眼睛里永远有光，嘴角永远有笑，所有的美好都如约而至。</p>
+        <p>李彤宝宝，记得多吃饭，少熬夜，照顾好自己。如果有不开心的事，记得随时找我，我负责逗你笑。</p>
+        <p>愿你成为自己的太阳，无需凭借谁的光。</p>
+        `;
+
+        let index = 0;
+        // 为了处理HTML标签，我们需要特殊的打字逻辑，或者简单点，直接淡入
+        // 这里为了效果更好，采用逐段显示的策略
+        
+        function typeWriter() {
+            const container = document.getElementById('typewriter');
+            container.innerHTML = text; 
+            
+            // 这里如果不想要打字机效果，直接显示上面的代码即可。
+            // 下面增加一个简单的淡入动画给段落
+            const ps = container.querySelectorAll('p');
+            ps.forEach((p, i) => {
+                p.style.opacity = '0';
+                p.style.transform = 'translateY(10px)';
+                p.style.transition = 'all 0.8s ease';
+                
+                setTimeout(() => {
+                    p.style.opacity = '1';
+                    p.style.transform = 'translateY(0)';
+                }, 300 + (i * 800)); // 每段文字间隔0.8秒出现
+            });
+        }
+
+        // 3. 设置日期
+        const dateElement = document.getElementById('currentDate');
+        const now = new Date();
+        dateElement.innerText = now.getFullYear() + '.' + (now.getMonth() + 1) + '.' + now.getDate();
+
+        // 初始化执行
+        window.onload = function() {
+            createHearts();
+            typeWriter();
+        }
+    </script>
+</body>
+</html>
